@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Usuarios{% endblock %}
+{% block contenido %}
+<a class="back" href="{{ url_for('admin.panel') }}">‹ Panel</a>
+<h1 class="page-title">Usuarios y tiendas</h1>
+{% for u in usuarios %}
+<div class="row admin-row">
+  <div class="thumb">{{ {'admin':'🛡️','tienda':'🏪','cliente':'🐶'}[u.rol] }}</div>
+  <div class="row-main"><strong>{{ u.nombre_tienda or u.nombre }}</strong><span class="muted small">{{ u.email }}</span>
+    <span class="role role-{{ u.rol }}">{{ u.rol }}</span>{% if u.rol == 'tienda' %} <span class="status {{ 's-entregado' if u.aprobado else 's-confirmado' }}">{{ 'Aprobada' if u.aprobado else 'Pendiente' }}</span>{% endif %}</div>
+  {% if u.rol == 'tienda' %}<form method="post" action="{{ url_for('admin.usuario_aprobar', id=u.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn small-btn {{ 'ghost' if u.aprobado }}">{{ 'Suspender' if u.aprobado else 'Aprobar' }}</button></form>{% endif %}
+</div>
+{% endfor %}
+{% endblock %}

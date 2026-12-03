@@ -1,0 +1,7 @@
+{% macro field(name, label, form, errores, type='text', placeholder='', extra='') %}
+<label class="field {{ 'has-error' if errores.get(name) }}">
+  <span>{{ label }}</span>
+  <input type="{{ type }}" name="{{ name }}" value="{{ '' if type == 'password' else (form.get(name) if form.get(name) is not none else '') }}" placeholder="{{ placeholder }}" {{ extra|safe }}>
+  {% if errores.get(name) %}<small class="err">{{ errores[name] }}</small>{% endif %}
+</label>
+{% endmacro %}

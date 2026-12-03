@@ -1,0 +1,9 @@
+{% from "partials/_icons.html" import icon %}
+{% set ep = request.endpoint or '' %}
+<nav class="tabbar" aria-label="Navegación principal">
+  <a href="{{ url_for('main.index') }}" class="{{ 'on' if ep == 'main.index' }}">{{ icon('home') }}<span>Inicio</span></a>
+  <a href="{{ url_for('productos.lista') }}" class="{{ 'on' if ep.startswith('productos') }}">{{ icon('shop') }}<span>Tienda</span></a>
+  <a href="{{ url_for('carrito.ver') }}" class="{{ 'on' if ep in ('carrito.ver','carrito.checkout') }}">{{ icon('cart') }}<span>Carrito</span></a>
+  <a href="{{ url_for('mascotas.avisos') }}" class="{{ 'on' if ep == 'mascotas.avisos' }}">{{ icon('bell') }}<span>Avisos</span></a>
+  <a href="{{ url_for('auth.cuenta') }}" class="{{ 'on' if ep in ('auth.cuenta','auth.login','auth.registro') or ep.startswith('admin') or (ep.startswith('mascotas.') and ep != 'mascotas.avisos') }}">{{ icon('user') }}<span>Cuenta</span></a>
+</nav>

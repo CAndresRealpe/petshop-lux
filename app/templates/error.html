@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<section class="empty">
+  <div class="empty-emoji">{{ '🔒' if code == 403 else '🐕‍🦺' }}</div>
+  <h1>{{ code }} · {{ titulo }}</h1>
+  <p>{{ msg }}</p>
+  <a class="btn" href="{{ url_for('main.index') }}">Volver al inicio</a>
+</section>
+{% endblock %}

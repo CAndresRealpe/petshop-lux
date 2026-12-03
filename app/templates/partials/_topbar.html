@@ -1,0 +1,8 @@
+{% from "partials/_icons.html" import icon %}
+<header class="topbar">
+  <a class="brand" href="{{ url_for('main.index') }}"><span class="brand-logo">🐾</span><span>PetShop <b>Lux</b></span></a>
+  <div class="top-actions">
+    {% if not usuario %}<a class="pill-link" href="{{ url_for('auth.login') }}">Entrar</a>{% endif %}
+    <a class="icon-btn" href="{{ url_for('carrito.ver') }}" aria-label="Carrito">{{ icon('cart') }}{% if cart_count %}<i class="badge">{{ cart_count }}</i>{% endif %}</a>
+  </div>
+</header>

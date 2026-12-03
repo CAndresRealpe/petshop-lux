@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "partials/_field.html" import field %}
+{% block titulo %}Pago{% endblock %}
+{% block contenido %}
+<a class="back" href="{{ url_for('carrito.ver') }}">‹ Carrito</a>
+<h1 class="page-title">Finalizar compra</h1>
+<div class="summary compact">{% for it in items %}<div><span>{{ it.cantidad }}× {{ it.nombre }}</span><b>{{ it.subtotal|cop }}</b></div>{% endfor %}<div class="total"><span>Total</span><b>{{ total|cop }}</b></div></div>
+<form method="post" class="card-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {{ field('direccion', 'Dirección de entrega', form, errores, placeholder='Cra 5 # 4-12, La Cruz, Nariño') }}
+  {% if mascotas %}
+  <label class="field"><span>¿Para cuál mascota es? <small>(activa el recordatorio de recompra)</small></span>
+    <select name="mascota_id"><option value="">— Ninguna —</option>
+      {% for m in mascotas %}<option value="{{ m.id }}" {{ 'selected' if form.get('mascota_id') == m.id|string }}>{{ '🐱' if m.especie == 'Gato' else '🐶' }} {{ m.nombre }}</option>{% endfor %}
+    </select></label>
+  {% else %}<p class="tip">🐾 <a href="{{ url_for('mascotas.nueva') }}">Agrega tu mascota</a> para recibir recordatorios de recompra.</p>{% endif %}
+  <div class="field"><span>Método de pago</span>
+    {% for m in metodos %}<label class="radio"><input type="radio" name="metodo" value="{{ m }}" {{ 'checked' if form.metodo == m }}> {{ m }}</label>{% endfor %}
+    {% if errores.metodo %}<small class="err">{{ errores.metodo }}</small>{% endif %}</div>
+  <p class="muted small">🔒 Pago simulado: no se cobra dinero ni se piden datos de tarjeta.</p>
+  <button class="btn block">Confirmar pedido · {{ total|cop }}</button>
+</form>
+{% endblock %}

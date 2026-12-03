@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Productos{% endblock %}
+{% block contenido %}
+<a class="back" href="{{ url_for('admin.panel') }}">‹ Panel</a>
+<div class="section-head"><h1 class="page-title">Productos</h1><a class="btn small-btn" href="{{ url_for('admin.producto_nuevo') }}">+ Nuevo</a></div>
+{% for p in productos %}
+<div class="row admin-row">
+  <div class="thumb">{{ p.emoji }}</div>
+  <div class="row-main"><strong>{{ p.nombre }}</strong><span class="muted small">{{ p.categoria }}{% if usuario.rol == 'admin' %} · {{ p.tienda }}{% endif %}</span>
+    <span><b>{{ p.precio|cop }}</b> · <span class="{{ 'low' if p.stock <= 5 }}">stock {{ p.stock }}</span></span></div>
+  <div class="pet-actions"><a href="{{ url_for('admin.producto_editar', id=p.id) }}">Editar</a>
+    <form method="post" action="{{ url_for('admin.producto_eliminar', id=p.id) }}" data-confirm="¿Eliminar este producto?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link-danger">Eliminar</button></form></div>
+</div>
+{% else %}<section class="empty"><p>Aún no hay productos.</p><a class="btn" href="{{ url_for('admin.producto_nuevo') }}">Crear el primero</a></section>{% endfor %}
+{% endblock %}

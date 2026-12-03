@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Carrito{% endblock %}
+{% block contenido %}
+<h1 class="page-title">Mi carrito 🛍️</h1>
+{% if not items %}
+<section class="empty"><div class="empty-emoji">🛒</div><p>Tu carrito está vacío.</p><a class="btn" href="{{ url_for('productos.lista') }}">Ir a la tienda</a></section>
+{% else %}
+<div class="list">
+  {% for it in items %}
+  <div class="row">
+    <div class="thumb" style="background:{{ it.color }}">{{ it.emoji }}</div>
+    <div class="row-main"><strong>{{ it.nombre }}</strong><span class="muted small">{{ it.tienda }}</span>
+      <b>{{ it.subtotal|cop }}</b></div>
+    <div class="qty">
+      {% for accion, txt in (('menos','−'),('mas','+')) %}
+      <form method="post" action="{{ url_for('carrito.actualizar', id=it.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="accion" value="{{ accion }}"><button aria-label="{{ accion }}">{{ txt }}</button></form>
+      {% if loop.first %}<span>{{ it.cantidad }}</span>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<div class="summary"><div><span>Subtotal</span><b>{{ total|cop }}</b></div><div><span>Envío</span><b class="ok">Gratis</b></div><div class="total"><span>Total</span><b>{{ total|cop }}</b></div></div>
+<a class="btn block" href="{{ url_for('carrito.checkout') }}">Continuar con el pago</a>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "partials/_product_card.html" import card with context %}
+{% block titulo %}{{ p.nombre }}{% endblock %}
+{% block contenido %}
+<a class="back" href="{{ url_for('productos.lista') }}">‹ Volver</a>
+<div class="detail-img" style="background:{{ p.color }}"><span>{{ p.emoji }}</span></div>
+<div class="detail">
+  <small class="muted">{{ p.categoria }} · {{ p.tienda }}</small>
+  <h1>{{ p.nombre }}</h1>
+  <div class="rating">★ {{ '%.1f'|format(p.rating) }} <span class="muted">· {{ p.ventas }} vendidos</span></div>
+  <p class="price">{{ p.precio|cop }}</p>
+  <p>{{ p.descripcion }}</p>
+  <p class="stock {{ 'low' if p.stock <= 5 }}">{% if p.stock == 0 %}Agotado{% elif p.stock <= 5 %}¡Quedan solo {{ p.stock }}!{% else %}✔ Disponible ({{ p.stock }} en stock){% endif %}</p>
+  {% if p.categoria != 'Accesorios' %}<p class="tip">🔔 Te avisaremos cuándo recomprarlo según el perfil de tu mascota.</p>{% endif %}
+  <form method="post" action="{{ url_for('carrito.agregar', id=p.id) }}" class="buy">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ request.path }}">
+    <input type="number" name="cantidad" value="1" min="1" max="{{ [p.stock, 20]|min or 1 }}" aria-label="Cantidad">
+    <button class="btn" {{ 'disabled' if p.stock == 0 }}>Agregar al carrito</button>
+  </form>
+</div>
+{% if relacionados %}<h2 class="section-title">También te puede gustar</h2>
+<div class="grid">{% for r in relacionados %}{{ card(r, request.path) }}{% endfor %}</div>{% endif %}
+{% endblock %}

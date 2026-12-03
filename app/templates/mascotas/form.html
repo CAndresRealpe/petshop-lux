@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "partials/_field.html" import field %}
+{% block titulo %}{{ 'Editar' if editar else 'Nueva' }} mascota{% endblock %}
+{% block contenido %}
+<a class="back" href="{{ url_for('mascotas.lista') }}">‹ Mis mascotas</a>
+<h1 class="page-title">{{ 'Editar mascota' if editar else 'Nueva mascota 🐾' }}</h1>
+<form method="post" class="card-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="seg">
+    <label><input type="radio" name="especie" value="Perro" {{ 'checked' if form.especie != 'Gato' }}><span>🐶 Perro</span></label>
+    <label><input type="radio" name="especie" value="Gato" {{ 'checked' if form.especie == 'Gato' }}><span>🐱 Gato</span></label>
+  </div>
+  {% if errores.especie %}<small class="err">{{ errores.especie }}</small>{% endif %}
+  {{ field('nombre', 'Nombre', form, errores, placeholder='Max') }}
+  {{ field('raza', 'Raza (opcional)', form, errores, placeholder='Labrador') }}
+  <div class="two">{{ field('edad', 'Edad (años)', form, errores, 'number', '3', 'min="0" max="30"') }}{{ field('peso_kg', 'Peso (kg)', form, errores, 'text', '12.5', 'inputmode="decimal"') }}</div>
+  <p class="muted small">Con el peso calculamos cada cuánto necesita su alimento 🔔</p>
+  <button class="btn block">{{ 'Guardar cambios' if editar else 'Guardar mascota' }}</button>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Pedido #{{ p.id }}{% endblock %}
+{% block contenido %}
+<a class="back" href="{{ url_for('carrito.pedidos') }}">‹ Mis pedidos</a>
+<h1 class="page-title">Pedido #{{ p.id }}</h1>
+<div class="track">
+  {% set pasos = ['Confirmado','En camino','Entregado'] %}
+  {% for s in pasos %}<div class="step {{ 'done' if p.estado in pasos and pasos.index(p.estado) >= loop.index0 }}"><i></i><span>{{ s }}</span></div>{% endfor %}
+</div>
+{% if p.estado == 'Cancelado' %}<p class="banner warn">Este pedido fue cancelado.</p>{% endif %}
+<div class="list">
+  {% for it in items %}<div class="row"><div class="thumb">{{ it.emoji or '🐾' }}</div>
+    <div class="row-main"><strong>{{ it.nombre }}</strong><span class="muted small">{{ it.cantidad }} × {{ it.precio_unit|cop }}{% if it.mascota %} · para {{ it.mascota }}{% endif %}</span>
+    {% if it.fecha_recompra %}<span class="tag-re">🔔 Recompra: {{ it.fecha_recompra }}</span>{% endif %}</div>
+    <b>{{ (it.cantidad * it.precio_unit)|cop }}</b></div>{% endfor %}
+</div>
+<div class="summary"><div><span>Fecha</span><b>{{ p.creado }}</b></div><div><span>Entrega</span><b>{{ p.direccion }}</b></div><div><span>Pago</span><b>{{ p.metodo_pago }}</b></div><div class="total"><span>Total</span><b>{{ p.total|cop }}</b></div></div>
+{% endblock %}

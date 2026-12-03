@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "partials/_product_card.html" import card with context %}
+{% block titulo %}Tienda{% endblock %}
+{% block contenido %}
+<h1 class="page-title">Tienda</h1>
+<form class="searchbar light" onsubmit="return false">
+  <input id="buscador" value="{{ q }}" placeholder="Buscar productos…" aria-label="Buscar" autocomplete="off" data-categoria="{{ categoria }}">
+  <button type="button" aria-label="Buscar">🔍</button>
+</form>
+<div class="chips scroll">
+  <a class="chip {{ 'on' if not categoria }}" href="{{ url_for('productos.lista') }}">Todo</a>
+  {% for c in categorias %}<a class="chip {{ 'on' if categoria == c.id|string }}" style="--c:{{ c.color }}" href="{{ url_for('productos.lista', categoria=c.id) }}"><span>{{ c.emoji }}</span>{{ c.nombre }}</a>{% endfor %}
+</div>
+<p class="muted small" id="conteo">{{ productos|length }} producto{{ 's' if productos|length != 1 }}</p>
+<div class="grid" id="lista">
+  {% for p in productos %}{{ card(p, request.full_path.rstrip('?')) }}{% else %}<p class="muted">No encontramos productos 🐾</p>{% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/busqueda.js') }}"></script>{% endblock %}

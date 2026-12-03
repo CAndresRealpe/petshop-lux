@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Pedidos{% endblock %}
+{% block contenido %}
+<a class="back" href="{{ url_for('admin.panel') }}">‹ Panel</a>
+<h1 class="page-title">Pedidos recibidos</h1>
+{% for o in pedidos %}
+<div class="order-card">
+  <div class="order-top"><b>#{{ o.id }} · {{ o.cliente }}</b><span class="status s-{{ o.estado|replace(' ','-')|lower }}">{{ o.estado }}</span></div>
+  <p class="muted small">{{ o.creado }} · {{ o.direccion }}</p>
+  <ul>{% for i in o['items'] %}<li>{{ i.cantidad }}× {{ i.nombre }}</li>{% endfor %}</ul>
+  <form method="post" action="{{ url_for('admin.pedido_estado', id=o.id) }}" class="inline-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <select name="estado">{% for e in estados %}<option {{ 'selected' if e == o.estado }}>{{ e }}</option>{% endfor %}</select>
+    <button class="btn small-btn">Actualizar</button></form>
+</div>
+{% else %}<section class="empty"><p>Todavía no hay pedidos.</p></section>{% endfor %}
+{% endblock %}

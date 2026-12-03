@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "partials/_field.html" import field %}
+{% block titulo %}Contacto{% endblock %}
+{% block contenido %}
+<h1 class="page-title">Contáctanos 💌</h1>
+<p class="muted">¿Dudas, sugerencias o quieres vender con nosotros? Escríbenos.</p>
+<form method="post" class="card-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {{ field('nombre', 'Nombre', form, errores, placeholder='Tu nombre') }}
+  {{ field('email', 'Correo', form, errores, 'email', 'tucorreo@ejemplo.com') }}
+  <label class="field {{ 'has-error' if errores.get('mensaje') }}"><span>Mensaje</span>
+    <textarea name="mensaje" rows="4" placeholder="Cuéntanos…">{{ form.get('mensaje','') }}</textarea>
+    {% if errores.get('mensaje') %}<small class="err">{{ errores.mensaje }}</small>{% endif %}</label>
+  <button class="btn block">Enviar mensaje</button>
+</form>
+<div class="info-card"><p>📍 La Cruz, Nariño, Colombia</p><p>✉️ hola@petshoplux.co</p><p>🕘 Lunes a sábado · 8:00 a. m. – 6:00 p. m.</p></div>
+{% endblock %}

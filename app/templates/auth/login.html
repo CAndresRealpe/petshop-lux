@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block contenido %}
+<div class="auth-hero">🐶<span>Bienvenido de vuelta</span></div>
+<form method="post" class="card-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="next" value="{{ next }}">
+  <label class="field"><span>Correo</span><input type="email" name="email" placeholder="tucorreo@ejemplo.com" required autofocus></label>
+  <label class="field"><span>Contraseña</span><input type="password" name="password" placeholder="••••••••" required></label>
+  <button class="btn block">Entrar</button>
+  <p class="center muted">¿No tienes cuenta? <a href="{{ url_for('auth.registro') }}">Regístrate</a></p>
+</form>
+<details class="demo-box"><summary>🔑 Cuentas de demostración</summary>
+  <p><b>Cliente:</b> laura@petshoplux.co · Cliente123!</p>
+  <p><b>Tienda:</b> huellitas@petshoplux.co · Tienda123!</p>
+  <p><b>Admin:</b> admin@petshoplux.co · Admin123!</p>
+</details>
+{% endblock %}

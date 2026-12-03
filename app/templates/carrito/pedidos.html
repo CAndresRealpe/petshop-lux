@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Mis pedidos{% endblock %}
+{% block contenido %}
+<h1 class="page-title">Mis pedidos 📦</h1>
+{% for o in pedidos %}
+<a class="order" href="{{ url_for('carrito.pedido', id=o.id) }}">
+  <div><b>Pedido #{{ o.id }}</b><span class="muted small">{{ o.creado|fecha }}</span></div>
+  <div class="order-r"><b>{{ o.total|cop }}</b><span class="status s-{{ o.estado|replace(' ','-')|lower }}">{{ o.estado }}</span></div>
+</a>
+{% else %}<section class="empty"><div class="empty-emoji">📦</div><p>Aún no tienes pedidos.</p><a class="btn" href="{{ url_for('productos.lista') }}">Explorar tienda</a></section>{% endfor %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block titulo %}Mensajes{% endblock %}
+{% block contenido %}
+<a class="back" href="{{ url_for('admin.panel') }}">‹ Panel</a>
+<h1 class="page-title">Mensajes de contacto</h1>
+{% for m in mensajes %}<div class="order-card"><div class="order-top"><b>{{ m.nombre }}</b><span class="muted small">{{ m.creado }}</span></div><p class="muted small">{{ m.email }}</p><p>{{ m.mensaje }}</p></div>
+{% else %}<section class="empty"><div class="empty-emoji">💌</div><p>No hay mensajes todavía.</p></section>{% endfor %}
+{% endblock %}

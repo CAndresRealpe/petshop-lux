@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "partials/_field.html" import field %}
+{% block titulo %}{{ 'Editar' if editar else 'Nuevo' }} producto{% endblock %}
+{% block contenido %}
+<a class="back" href="{{ url_for('admin.productos') }}">‹ Productos</a>
+<h1 class="page-title">{{ 'Editar producto' if editar else 'Nuevo producto' }}</h1>
+<form method="post" class="card-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {{ field('nombre', 'Nombre', form, errores, placeholder='Perfume para mascotas') }}
+  <label class="field"><span>Descripción</span><textarea name="descripcion" rows="3">{{ form.get('descripcion') or '' }}</textarea></label>
+  <div class="two">{{ field('precio', 'Precio (COP)', form, errores, 'number', '35000', 'min="100"') }}{{ field('stock', 'Stock', form, errores, 'number', '10', 'min="0"') }}</div>
+  <label class="field {{ 'has-error' if errores.categoria_id }}"><span>Categoría</span>
+    <select name="categoria_id"><option value="">— Selecciona —</option>
+      {% for c in categorias %}<option value="{{ c.id }}" {{ 'selected' if form.get('categoria_id')|string == c.id|string }}>{{ c.emoji }} {{ c.nombre }}</option>{% endfor %}
+    </select>{% if errores.categoria_id %}<small class="err">{{ errores.categoria_id }}</small>{% endif %}</label>
+  {{ field('emoji', 'Emoji del producto', form, errores, placeholder='🐾', extra='maxlength="4"') }}
+  <button class="btn block">{{ 'Guardar cambios' if editar else 'Crear producto' }}</button>
+</form>
+{% endblock %}

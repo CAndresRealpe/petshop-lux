@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "partials/_field.html" import field %}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block contenido %}
+<h1 class="page-title">Crear cuenta 🐾</h1>
+<form method="post" class="card-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="seg">
+    <label><input type="radio" name="rol" value="cliente" {{ 'checked' if form.rol != 'tienda' }}><span>🐶 Soy cliente</span></label>
+    <label><input type="radio" name="rol" value="tienda" {{ 'checked' if form.rol == 'tienda' }}><span>🏪 Tengo una tienda</span></label>
+  </div>
+  {{ field('nombre', 'Nombre completo', form, errores, placeholder='Laura Gómez') }}
+  {{ field('email', 'Correo', form, errores, 'email', 'tucorreo@ejemplo.com') }}
+  {{ field('password', 'Contraseña', form, errores, 'password', 'Mínimo 8 caracteres y un número') }}
+  {{ field('ciudad', 'Ciudad', form, errores, placeholder='La Cruz, Nariño') }}
+  <div id="campos-tienda" {{ 'hidden' if form.rol != 'tienda' }}>
+    {{ field('nombre_tienda', 'Nombre de la tienda', form, errores, placeholder='Huellitas del Sur') }}
+    <p class="muted small">Las tiendas nuevas deben ser aprobadas por el administrador antes de publicar productos.</p>
+  </div>
+  <button class="btn block">Crear cuenta</button>
+  <p class="center muted">¿Ya tienes cuenta? <a href="{{ url_for('auth.login') }}">Inicia sesión</a></p>
+</form>
+{% endblock %}

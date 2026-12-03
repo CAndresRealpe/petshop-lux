@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "partials/_product_card.html" import card with context %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<section class="hero">
+  <p class="hello">{% if usuario %}Hola, {{ usuario.nombre.split()[0] }} 👋{% else %}Bienvenido 👋{% endif %}</p>
+  <h1>Tu mascota nunca se queda sin lo esencial</h1>
+  <p>Compra a tiendas locales y recibe un aviso antes de que se acabe.</p>
+  <form action="{{ url_for('productos.lista') }}" class="searchbar">
+    <input name="q" placeholder="Buscar concentrado, antipulgas…" aria-label="Buscar">
+    <button aria-label="Buscar">🔍</button>
+  </form>
+  <div class="hero-pets" aria-hidden="true">🐶🐱</div>
+</section>
+
+{% if urgentes %}
+<a class="banner" href="{{ url_for('mascotas.avisos') }}">🔔 <span><b>{{ urgentes }} producto{{ 's' if urgentes > 1 }}</b> por recomprar pronto</span><i>Ver →</i></a>
+{% endif %}
+
+<h2 class="section-title">Categorías</h2>
+<div class="chips">
+  {% for c in categorias %}<a class="chip" href="{{ url_for('productos.lista', categoria=c.id) }}" style="--c:{{ c.color }}"><span>{{ c.emoji }}</span>{{ c.nombre }}</a>{% endfor %}
+</div>
+
+<div class="section-head"><h2 class="section-title">Más populares</h2><a href="{{ url_for('productos.lista') }}">Ver todo</a></div>
+<div class="grid">{% for p in destacados %}{{ card(p, '/') }}{% endfor %}</div>
+
+<h2 class="section-title">¿Cómo funciona?</h2>
+<ol class="steps">
+  <li><b>1</b><div><strong>Crea el perfil de tu mascota</strong><span>Especie, edad y peso.</span></div></li>
+  <li><b>2</b><div><strong>Compra a tiendas locales</strong><span>Todo en un solo carrito.</span></div></li>
+  <li><b>3</b><div><strong>Recibe tu aviso de recompra</strong><span>Antes de que se agote.</span></div></li>
+</ol>
+
+<h2 class="section-title">Tiendas aliadas</h2>
+<div class="stores">
+  {% for t in tiendas %}<div class="store"><div class="store-ico">🏪</div><div><strong>{{ t.nombre_tienda }}</strong><span>📍 {{ t.ciudad }}</span></div></div>{% endfor %}
+</div>
+<p class="foot-note">¿Tienes una tienda o veterinaria? <a href="{{ url_for('auth.registro') }}">Únete como aliada</a> · <a href="{{ url_for('main.contacto') }}">Contáctanos</a></p>
+{% endblock %}

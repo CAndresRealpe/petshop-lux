@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Recordatorios{% endblock %}
+{% block contenido %}
+<h1 class="page-title">Recordatorios 🔔</h1>
+<p class="muted">Calculamos cuándo se acabará cada producto según tu mascota.</p>
+{% for r in lista %}
+<div class="remind {{ r.estado }}">
+  <div class="thumb">{{ r.emoji }}</div>
+  <div class="row-main"><strong>{{ r.nombre }}</strong>
+    <span class="muted small">{% if r.mascota %}{{ r.mascota_emoji }} Para {{ r.mascota }}{% endif %}</span>
+    <em>{% if r.dias < 0 %}⚠️ Venció hace {{ -r.dias }} día{{ 's' if r.dias != -1 }}{% elif r.dias == 0 %}⏰ Se acaba hoy{% else %}Se acaba en {{ r.dias }} día{{ 's' if r.dias != 1 }}{% endif %}</em></div>
+  <form method="post" action="{{ url_for('carrito.agregar', id=r.producto_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="/recordatorios">
+    <button class="btn small-btn" {{ 'disabled' if r.stock == 0 }}>Recomprar</button></form>
+</div>
+{% else %}<section class="empty"><div class="empty-emoji">🔔</div><p>Cuando compres alimento, antipulgas o higiene para tu mascota, aquí verás cuándo reponerlo.</p><a class="btn" href="{{ url_for('productos.lista') }}">Ir a comprar</a></section>{% endfor %}
+{% endblock %}

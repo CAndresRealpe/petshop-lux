@@ -1,0 +1,20 @@
+{% macro card(p, next_url='') %}
+<article class="pcard">
+  <a class="pcard-img" href="{{ url_for('productos.detalle', id=p.id) }}" style="background:{{ p.color }}"><span>{{ p.emoji }}</span>
+    {% if p.stock <= 5 and p.stock > 0 %}<em class="tag warn">¡Últimas {{ p.stock }}!</em>{% elif p.stock == 0 %}<em class="tag out">Agotado</em>{% endif %}
+  </a>
+  <div class="pcard-body">
+    <small>{{ p.categoria }}</small>
+    <h3><a href="{{ url_for('productos.detalle', id=p.id) }}">{{ p.nombre }}</a></h3>
+    <div class="rating">★ {{ '%.1f'|format(p.rating) }}</div>
+    <div class="pcard-foot">
+      <strong>{{ p.precio|cop }}</strong>
+      <form method="post" action="{{ url_for('carrito.agregar', id=p.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="next" value="{{ next_url }}">
+        <button class="btn-add" aria-label="Agregar al carrito" {{ 'disabled' if p.stock == 0 }}>+</button>
+      </form>
+    </div>
+  </div>
+</article>
+{% endmacro %}

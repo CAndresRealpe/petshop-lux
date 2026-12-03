@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Panel{% endblock %}
+{% block contenido %}
+<h1 class="page-title">{{ 'Panel de administración' if usuario.rol == 'admin' else 'Mi tienda' }} 📊</h1>
+{% if usuario.rol == 'tienda' and not usuario.aprobado %}<div class="banner warn">⏳ <span>Pendiente de aprobación: aún no puedes publicar productos.</span></div>{% endif %}
+<div class="stats">
+  <div class="stat"><span>Ventas</span><b>{{ stats.ventas|cop }}</b></div>
+  <div class="stat"><span>Pedidos</span><b>{{ stats.pedidos }}</b></div>
+  <div class="stat"><span>Productos</span><b>{{ stats.productos }}</b></div>
+  {% if usuario.rol == 'admin' %}
+  <div class="stat"><span>Clientes</span><b>{{ stats.clientes }}</b></div>
+  <div class="stat hot"><span>Tiendas por aprobar</span><b>{{ stats.pendientes }}</b></div>
+  <div class="stat"><span>Mensajes</span><b>{{ stats.mensajes }}</b></div>
+  {% else %}<div class="stat {{ 'hot' if stats.bajo_stock }}"><span>Stock bajo</span><b>{{ stats.bajo_stock }}</b></div>{% endif %}
+</div>
+<div class="menu">
+  <a href="{{ url_for('admin.productos') }}"><span>🛍️</span><div><b>Productos</b><small>Crear, editar y eliminar</small></div><i>›</i></a>
+  <a href="{{ url_for('admin.pedidos') }}"><span>📦</span><div><b>Pedidos</b><small>Gestionar estados</small></div><i>›</i></a>
+  {% if usuario.rol == 'admin' %}
+  <a href="{{ url_for('admin.usuarios') }}"><span>👥</span><div><b>Usuarios y tiendas</b><small>Aprobar aliadas</small></div><i>›</i></a>
+  <a href="{{ url_for('admin.mensajes') }}"><span>💌</span><div><b>Mensajes de contacto</b><small>Bandeja de entrada</small></div><i>›</i></a>{% endif %}
+</div>
+{% endblock %}

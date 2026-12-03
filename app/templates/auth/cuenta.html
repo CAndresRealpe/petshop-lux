@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}Mi cuenta{% endblock %}
+{% block contenido %}
+<section class="profile">
+  <div class="avatar">{{ usuario.nombre[0] }}</div>
+  <div><h1>{{ usuario.nombre }}</h1><span class="muted">{{ usuario.email }}</span>
+    <span class="role role-{{ usuario.rol }}">{{ {'cliente':'Cliente','tienda':'Tienda aliada','admin':'Administrador'}[usuario.rol] }}</span></div>
+</section>
+{% if usuario.rol == 'tienda' and not usuario.aprobado %}
+<div class="banner warn">⏳ <span>Tu tienda <b>{{ usuario.nombre_tienda }}</b> está pendiente de aprobación.</span></div>
+{% endif %}
+<div class="menu">
+  {% if usuario.rol == 'cliente' %}
+  <a href="{{ url_for('mascotas.lista') }}"><span>🐕</span><div><b>Mis mascotas</b><small>{{ mascotas|length }} registrada{{ 's' if mascotas|length != 1 }}</small></div><i>›</i></a>
+  <a href="{{ url_for('carrito.pedidos') }}"><span>📦</span><div><b>Mis pedidos</b><small>{{ n_pedidos }} en total</small></div><i>›</i></a>
+  <a href="{{ url_for('mascotas.avisos') }}"><span>🔔</span><div><b>Recordatorios de recompra</b><small>Productos por reponer</small></div><i>›</i></a>
+  {% else %}
+  <a href="{{ url_for('admin.panel') }}"><span>📊</span><div><b>Panel de {{ 'administración' if usuario.rol == 'admin' else 'mi tienda' }}</b><small>Resumen y ventas</small></div><i>›</i></a>
+  <a href="{{ url_for('admin.productos') }}"><span>🛍️</span><div><b>Productos</b><small>Crear, editar y eliminar</small></div><i>›</i></a>
+  <a href="{{ url_for('admin.pedidos') }}"><span>📦</span><div><b>Pedidos recibidos</b><small>Actualizar estados</small></div><i>›</i></a>
+  {% endif %}
+  <a href="{{ url_for('main.contacto') }}"><span>💌</span><div><b>Contacto y ayuda</b><small>Escríbenos</small></div><i>›</i></a>
+</div>
+<form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn ghost block">Cerrar sesión</button></form>
+{% endblock %}
